@@ -1,0 +1,21 @@
+JournalCode;JournalLib;EcritureNum;EcritureDate;CompteNum;CompteLib;CompAuxNum;CompAuxLib;PieceRef;PieceDate;EcritureLib;Debit;Credit;EcritureLet;DateLet;ValidDate;Montantdevise;Idevise
+VT;Journal des ventes;1;20230101;411001;Client Dupont;CLDUP01;DUPONT SA;FAC001;20230101;Facture janvier;1200.00;0.00;;;20230102;0;
+VT;Journal des ventes;1;20230101;707001;Ventes marchandises;;;FAC001;20230101;Facture janvier;0.00;1000.00;;;20230102;0;
+VT;Journal des ventes;1;20230101;445710;TVA collectée;;;FAC001;20230101;Facture janvier;0.00;200.00;;;20230102;0;
+AC;Journal des achats;2;20230105;601001;Achats matières premières;;;FAC002;20230105;Achat fournisseur;500.00;0.00;;;20230106;0;
+AC;Journal des achats;2;20230105;445660;TVA déductible;;;FAC002;20230105;Achat fournisseur;100.00;0.00;;;20230106;0;
+AC;Journal des achats;2;20230105;401001;Fournisseur Martin;FOURM01;MARTIN SARL;FAC002;20230105;Achat fournisseur;0.00;600.00;;;20230106;0;
+BQ;Journal de banque;3;20230110;512001;Banque BNP;;;VIR001;20230110;Virement reçu;1200.00;0.00;A;20230111;20230111;0;
+BQ;Journal de banque;3;20230110;411001;Client Dupont;CLDUP01;DUPONT SA;VIR001;20230110;Virement reçu;0.00;1200.00;A;20230111;20230111;0;
+BQ;Journal de banque;4;20230115;401001;Fournisseur Martin;FOURM01;MARTIN SARL;CHQ001;20230115;Paiement chèque;0.00;600.00;;;20230115;0;
+BQ;Journal de banque;4;20230115;512001;Banque BNP;;;CHQ001;20230115;Paiement chèque;600.00;0.00;;;20230115;0;
+OD;Opérations diverses;5;20230131;641001;Salaires bruts;;;PAIE01;20230131;Paie janvier;3000.00;0.00;;;20230201;0;
+OD;Opérations diverses;5;20230131;645001;Charges sociales patronales;;;PAIE01;20230131;Paie janvier;1200.00;0.00;;;20230201;0;
+OD;Opérations diverses;5;20230131;421001;Personnel - rémunérations dues;;;PAIE01;20230131;Paie janvier;0.00;2400.00;;;20230201;0;
+OD;Opérations diverses;5;20230131;431001;Sécurité sociale;;;PAIE01;20230131;Paie janvier;0.00;1800.00;;;20230201;0;
+VT;Journal des ventes;6;20230201;411002;Client Bernard;CLBER01;BERNARD EURL;FAC003;20230201;Facture février;2400.00;0.00;;;20230202;0;
+VT;Journal des ventes;6;20230201;707001;Ventes marchandises;;;FAC003;20230201;Facture février;0.00;2000.00;;;20230202;0;
+VT;Journal des ventes;6;20230201;445710;TVA collectée;;;FAC003;20230201;Facture février;0.00;400.00;;;20230202;0;
+AC;Journal des achats;7;20230210;606001;Fournitures non stockables;;;FAC004;20230210;Fournitures bureau;300.00;0.00;;;20230211;0;
+AC;Journal des achats;7;20230210;445660;TVA déductible;;;FAC004;20230210;Fournitures bureau;60.00;0.00;;;20230211;0;
+AC;Journal des achats;7;20230210;401002;Fournisseur Leroy;FOURLR01;LEROY SA;FAC004;20230210;Fournitures bureau;0.00;360.00;;;20230211;0;

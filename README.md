@@ -1,36 +1,121 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Outil d'Audit Comptable FEC
 
-## Getting Started
+Application Next.js pour l'analyse automatisée de fichiers d'écritures comptables au format FEC (Fichier des Écritures Comptables).
 
-First, run the development server:
+## Fonctionnalités
+
+### 1. **Structure du fichier FEC**
+- Format CSV avec séparateur `;`
+- Dates au format AAAAMMJJ (ex: 20231231)
+- 18 colonnes obligatoires : JournalCode, JournalLib, EcritureNum, EcritureDate, CompteNum, CompteLib, CompAuxNum, CompAuxLib, PieceRef, PieceDate, EcritureLib, Debit, Credit, EcritureLet, DateLet, ValidDate, Montantdevise, Idevise
+
+### 2. **Chargement et prévisualisation**
+- Import de fichiers CSV en local (aucune donnée envoyée au serveur)
+- Prévisualisation des 20 premières lignes
+- Chargement dans une base SQLite locale (sql.js)
+
+### 3. **Audit automatisé**
+- **200 contrôles SQL différents** pour détecter :
+  - Erreurs de cohérence comptable (écritures non équilibrées, montants négatifs)
+  - Anomalies de dates (dates futures, week-end, antériorités)
+  - Problèmes de comptes (comptes vides, incohérences)
+  - Montants suspects (trop élevés, trop ronds, doublons)
+  - Anomalies de journaux et pièces justificatives
+  - Erreurs de lettrage et devises
+  - Contrôles spécifiques comptabilité française (PCG)
+  - Détection de fraudes potentielles
+
+### 4. **Indicateur de progression**
+- Barre de progression en temps réel
+- Affichage du pourcentage d'avancement
+
+### 5. **Résultats détaillés**
+- Classification par sévérité (Critique / Moyenne / Faible)
+- Vue synthétique avec compteurs
+- Vue détaillée par contrôle avec expansion/zoom
+- **Export CSV individuel** pour chaque résultat
+- Tableau des anomalies avec pagination (100 premières lignes affichées)
+
+## Utilisation
+
+### Installation
+
+```bash
+npm install
+```
+
+### Développement
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Ouvrez [http://localhost:3000](http://localhost:3000) dans votre navigateur.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Production
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm start
+```
 
-## Learn More
+## Fichier d'exemple
 
-To learn more about Next.js, take a look at the following resources:
+Un fichier d'exemple `sample_fec.csv` est fourni pour tester l'application.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Architecture technique
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- **Framework** : Next.js 16 avec App Router
+- **Styling** : Tailwind CSS 4
+- **Base de données** : SQL.js (SQLite en WebAssembly)
+- **Langage** : TypeScript
+- **Traitement** : 100% côté client (confidentialité totale)
 
-## Deploy on Vercel
+## Contrôles implémentés (200+)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Cohérence comptable
+- Écritures non équilibrées
+- Montants négatifs
+- Doublons exacts
+- Balance générale déséquilibrée
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Dates
+- Formats invalides
+- Dates futures
+- Dates antérieures suspectes
+- Écritures week-end
+- Validations tardives
+
+### Comptes
+- Comptes vides ou incohérents
+- Plan comptable français (classes 1-8)
+- Fournisseurs débiteurs / Clients créditeurs
+- Comptes auxiliaires
+
+### Montants
+- Montants suspects (>1M€)
+- Montants ronds répétés
+- Zéros simultanés
+- Débit et crédit simultanés
+
+### Contrôles métier
+- Salaires sans charges sociales
+- TVA sans base
+- Amortissements sans dotation
+- Stocks négatifs
+- Comptes d'attente utilisés
+
+### Détection de fraude
+- Montants juste sous seuils
+- Tiers homonymes
+- Incohérences tiers/compte
+- Séquences suspectes
+- Taux de TVA anormaux
+
+## Confidentialité
+
+Toutes les données sont traitées localement dans le navigateur. Aucune donnée n'est envoyée à un serveur externe.
+
+## Licence
+
+Ce projet est fourni à des fins éducatives et d'audit comptable.
